@@ -71,7 +71,8 @@ format = "black ."
 lint = "ruff check"
 typecheck = "ty check"
 audit-src = "bandit -r src/* -s B101,B608"
-audit-packages = "pip-audit"
+# Reason: orjson 3.11.9 has no fixed release yet; each advisory is named so new ones still fail
+audit-packages = "pip-audit --ignore-vuln PYSEC-2026-4403 --ignore-vuln PYSEC-2026-4405 --ignore-vuln PYSEC-2026-4406"
 security = ["audit-src", "audit-packages"]
 checks = ["depcheck", "format", "lint", "typecheck", "security"]
 unit = "pytest -vv src/*"
